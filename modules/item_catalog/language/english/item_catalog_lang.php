@@ -1,0 +1,47 @@
+<?php
+
+defined('BASEPATH') or exit('No direct script access allowed');
+
+$lang['item_catalog_module'] = 'Item Catalog';
+$lang['item_catalog_cse_items'] = 'CSE Items';
+$lang['item_catalog_non_cse_items'] = 'Non-CSE Items';
+$lang['item_catalog_non_cse_item'] = 'Non-CSE item';
+$lang['item_catalog_vendor_catalog'] = 'Vendor Registry';
+$lang['item_catalog_settings'] = 'Catalog Settings';
+$lang['item_catalog_settings_intro'] = 'Shared master-data settings used by PPMP, PR, and future RFQ workflows.';
+$lang['item_catalog_legacy_editor_note'] = 'Add and edit actions still reuse the legacy Purchase forms so all modules stay on the same underlying catalog data.';
+$lang['item_catalog_open_legacy_editor'] = 'Open Legacy Editor';
+$lang['item_catalog_settings_validation_failed'] = 'Please complete the required settings fields before saving.';
+$lang['item_catalog_settings_group_help_units'] = 'Manage the shared unit master list used by CSE items, Non-CSE items, PPMP item entry, and later purchasing flows.';
+$lang['item_catalog_settings_group_help_commodity_group'] = 'Manage the top-level commodity grouping used to organize the shared item catalog and related procurement records.';
+$lang['item_catalog_settings_group_help_sub_group'] = 'Manage the sub-groups that sit under commodity groups. Each sub-group must belong to an existing commodity group.';
+$lang['item_catalog_settings_group_help_vendor_category'] = 'Manage vendor category labels used by supplier-related records and later RFQ/vendor matching flows.';
+$lang['item_catalog_add_cse_item'] = 'Add CSE Item';
+$lang['item_catalog_add_non_cse_item'] = 'Add Non-CSE Item';
+$lang['item_catalog_edit_non_cse_item'] = 'Edit Non-CSE Item';
+$lang['item_catalog_filter_note'] = 'This shared catalog reuses the existing Purchase item tables and vendor-item links.';
+$lang['item_catalog_manage_mappings'] = 'Manage Vendor Item Mapping';
+$lang['item_catalog_vendor_intro'] = 'Vendor-linked catalog mappings that can later support RFQ creation and supplier-facing item matching.';
+$lang['item_catalog_vendor_open_purchase'] = 'Open Vendor Mapping';
+$lang['item_catalog_non_cse_intro'] = 'Reusable non-CSE master items for supplemental PPMP and future vendor-linked procurement flows.';
+$lang['item_catalog_non_cse_history'] = 'Seen Before In PPMP History';
+$lang['item_catalog_non_cse_history_help'] = 'These are read-only suggestions from saved PPMP request line items. Use them to prefill the new Non-CSE master catalog without changing transactional history.';
+$lang['item_catalog_non_cse_master_help'] = 'This master catalog is separate from PPMP transaction history. PPMP supplemental item search will prefer these saved Non-CSE items first.';
+$lang['item_catalog_non_cse_empty'] = 'No Non-CSE master items found yet.';
+$lang['item_catalog_non_cse_search'] = 'Search Non-CSE Items';
+$lang['item_catalog_non_cse_variant'] = 'Variant / Code';
+$lang['item_catalog_non_cse_description'] = 'Description';
+$lang['item_catalog_non_cse_reference'] = 'Catalog Reference';
+$lang['item_catalog_non_cse_status'] = 'Status';
+$lang['item_catalog_non_cse_active'] = 'Active';
+$lang['item_catalog_non_cse_inactive'] = 'Inactive';
+$lang['item_catalog_non_cse_prefill'] = 'Use As Prefill';
+$lang['item_catalog_non_cse_save'] = 'Save Non-CSE Item';
+$lang['item_catalog_non_cse_validation_failed'] = 'Please complete the required Non-CSE item fields and ensure the source link is valid.';
+$lang['item_catalog_non_cse_restored'] = 'Non-CSE item restored successfully.';
+$lang['item_catalog_non_cse_product_name'] = 'Product Name';
+$lang['item_catalog_non_cse_unit_price'] = 'Unit Price';
+$lang['item_catalog_non_cse_source_link'] = 'Source Link';
+$lang['item_catalog_non_cse_remarks'] = 'Remarks';
+$lang['item_catalog_non_cse_inherit_history'] = 'Prefill From PPMP History';
+$lang['item_catalog_non_cse_manual_note'] = 'You can still fully type your own preferred item details even if no suggestion is selected.';

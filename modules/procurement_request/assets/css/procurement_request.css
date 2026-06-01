@@ -1,0 +1,456 @@
+/* ================================================================
+   procurement_request.css
+   Extends procurement.css — adds PR-specific overrides and extras.
+   The base .pm-* styles (page header, panels, badges, signatories,
+   timeline, tracker) are inherited from procurement.css.
+   ================================================================ */
+
+/* ── Workflow Tracker Steps ────────────────────────────────────── */
+.pm-tracker-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    position: relative;
+}
+.pm-tracker-step:last-child { border-bottom: none; }
+
+.pm-tracker-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+    background: #ccc;
+    border: 2px solid #bbb;
+}
+.pm-tracker-step.done   .pm-tracker-dot { background: #28a745; border-color: #1e7e34; }
+.pm-tracker-step.active .pm-tracker-dot { background: #c89b3c; border-color: #a07828; }
+
+.pm-tracker-label {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+}
+.pm-tracker-label span { font-weight: 500; color: #333; }
+.pm-tracker-label small { margin-top: 2px; }
+.pm-tracker-step.pending-step .pm-tracker-label span { color: #999; }
+.pm-tracker-step.returned-step .pm-tracker-dot,
+.pm-tracker-step.rejected-step .pm-tracker-dot {
+    background: #ff5d5d;
+    border-color: #ff5d5d;
+}
+.pm-tracker-step.returned-step .pm-tracker-label span,
+.pm-tracker-step.rejected-step .pm-tracker-label span {
+    color: #b73333;
+    font-weight: 700;
+}
+
+/* ── Sidebar Cards ─────────────────────────────────────────────── */
+.pm-sidebar-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.pm-sidebar-card-header {
+    background: #2d4a22;
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.pm-sidebar-card-body {
+    padding: 12px;
+}
+
+/* ── PR Action Inbox Menu Badge ───────────────────────────────── */
+.menu-item-procurement-menu > a .badge,
+.menu-item-pr-menu > a .badge,
+.menu-item-procurement_request_action_inbox > a .badge {
+    display: inline-block;
+    width: 10px;
+    min-width: 10px;
+    height: 10px;
+    margin-top: 6px;
+    line-height: 10px;
+    font-size: 0;
+    background-color: rgb(255, 59, 48) !important;
+    padding: 0;
+    border-radius: 50%;
+}
+
+/* ── Timeline ──────────────────────────────────────────────────── */
+.pm-timeline { margin: 0; padding: 0; list-style: none; }
+.pm-timeline-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+    position: relative;
+}
+.pm-timeline-item:last-child { border-bottom: none; }
+
+.pm-timeline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+    background: #aaa;
+}
+.pm-timeline-success  { background: #28a745; }
+.pm-timeline-warning  { background: #e6a817; }
+.pm-timeline-danger   { background: #dc3545; }
+.pm-timeline-default  { background: #999; }
+
+.pm-timeline-content { flex: 1; font-size: 12px; }
+.pm-timeline-callout {
+    background: #f8f8f8;
+    border-left: 3px solid #ccc;
+    padding: 4px 8px;
+    font-size: 11px;
+    color: #555;
+    border-radius: 0 3px 3px 0;
+}
+
+/* ── Items table (PR-specific header colour override) ──────────── */
+.pm-items-table thead tr th {
+    background-color: #2d4a22;
+    color: #fff;
+}
+
+/* ── ABC Routing Labels ────────────────────────────────────────── */
+.label-routing-reimb   { background: #6c757d; color: #fff; }
+.label-routing-svp     { background: #e6a817; color: #fff; }
+.label-routing-philgeps { background: #007bff; color: #fff; }
+
+/* ── Signatory boxes (PR-specific spacing) ─────────────────────── */
+.pm-signatories.pm-signatories--ppmp-style {
+    padding: 0;
+    border-top: 0;
+    display: block;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+.pm-signatories--ppmp-style .pm-sig-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.pm-signatories--ppmp-style .pm-sig-box {
+    flex: 1;
+    min-width: 160px;
+    text-align: center;
+    padding: 28px 10px 14px;
+    border: 1px dashed #d4ddca;
+    border-radius: 8px;
+    background: #fff;
+    position: relative;
+}
+.pm-signatories--ppmp-style .pm-sig-box.signed {
+    background: #eef4e7;
+    border-color: #97bc77;
+}
+.pm-signatories--ppmp-style .pm-sig-box.pending {
+    background: #fbfcfa;
+}
+.pm-signatories--ppmp-style .pm-sig-status {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: #3f8c1f;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.pm-signatories--ppmp-style .pm-sig-line {
+    width: 80%;
+    margin: 18px auto 10px;
+    border-bottom: 2px solid #2f3b33;
+}
+.pm-signatories--ppmp-style .pm-sig-box.signed .pm-sig-line {
+    border-bottom-color: #5c8c4f;
+}
+.pm-signatories--ppmp-style .pm-sig-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+}
+.pm-signatories--ppmp-style .pm-sig-role {
+    font-size: 11px;
+    color: #666;
+    font-style: italic;
+}
+.pm-signatories--ppmp-style .pm-sig-dept {
+    font-size: 11px;
+    color: #666;
+}
+.pm-signatories--ppmp-style .pm-sig-date {
+    margin-top: 8px;
+    font-size: 10px;
+    color: #2d4a22;
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+.pm-inline-activity-card .pm-sidebar-body {
+    min-height: 180px;
+}
+.pm-inline-activity-scroll {
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+.pm-inline-activity-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    text-align: center;
+}
+.pm-inline-activity-placeholder i {
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: #6b7280;
+}
+.pm-activity-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fafafa;
+}
+.pm-activity-filter-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563;
+    margin: 0;
+}
+.pm-activity-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+.pm-activity-switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.pm-activity-switch-slider {
+    width: 38px;
+    height: 22px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    position: relative;
+    transition: background 0.2s ease;
+}
+.pm-activity-switch-slider::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+.pm-activity-switch input:checked + .pm-activity-switch-slider {
+    background: #ef9f42;
+}
+.pm-activity-switch input:checked + .pm-activity-switch-slider::after {
+    transform: translateX(16px);
+}
+.pm-activity-switch-text {
+    font-size: 12px;
+    color: #6b7280;
+}
+.pm-timeline-item.is-pr-comment {
+    background: #fff8ee;
+    border-left: 0;
+}
+.pm-timeline-item.is-pr-comment .pm-timeline-dot {
+    background: #ef9f42;
+    color: #fff;
+}
+.pm-timeline-item.is-pr-comment .pm-timeline-callout {
+    border-left-color: #ef9f42;
+    background: #fffaf2;
+}
+.pm-timeline-tag-pr-comment {
+    background: #ef9f42;
+    color: #fff;
+}
+.pm-timeline-item.is-pr-approved {
+    background: #f2fbf3;
+    border-left: 0;
+}
+.pm-timeline-item.is-pr-approved .pm-timeline-dot {
+    background: #79c98a;
+    color: #fff;
+}
+.pm-timeline-item.is-pr-approved .pm-timeline-callout {
+    border-left-color: #79c98a;
+    background: #f8fdf8;
+}
+.pm-timeline-tag-pr-approved {
+    background: #79c98a;
+    color: #fff;
+}
+
+/* ── Info Grid ─────────────────────────────────────────────────── */
+.pm-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #ddd;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.pm-info-item {
+    background: #fff;
+    padding: 10px 12px;
+}
+.pm-info-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 0.4px;
+}
+.pm-info-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 3px;
+}
+
+.pm-request-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+.pm-request-toolbar-group {
+    min-width: 150px;
+}
+.pm-request-toolbar-group label {
+    display: block;
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 4px;
+}
+.pm-request-toolbar-search {
+    flex: 1;
+    min-width: 220px;
+}
+.pm-request-toolbar-actions {
+    margin-left: auto;
+}
+.pm-pagination-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+.pm-pagination-meta {
+    font-size: 12px;
+    color: #666;
+}
+.pm-pagination-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.pm-settings-stage-list,
+.pm-settings-doc-list {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background: #fafafa;
+}
+.pm-settings-stage-item,
+.pm-settings-doc-item {
+    padding: 9px 10px;
+    border-bottom: 1px solid #ececec;
+    font-size: 12px;
+}
+.pm-settings-stage-item:last-child,
+.pm-settings-doc-item:last-child {
+    border-bottom: none;
+}
+.pm-workflow-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+.pm-workflow-card {
+    border: 1px solid #e8ecef;
+    background: #fbfcfd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+.pm-workflow-summary {
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+}
+.pm-workflow-quicklinks .btn {
+    margin-bottom: 6px;
+}
+
+/* ── Hierarchy Tab Page ────────────────────────────────────────── */
+/* Tab content area gets a slight lift on the active tab indicator */
+#hierarchy-tabs.nav-tabs > li.active > a,
+#hierarchy-tabs.nav-tabs > li.active > a:hover,
+#hierarchy-tabs.nav-tabs > li.active > a:focus {
+    background: #fff;
+    border-bottom-color: #fff;
+    color: #2d4a22;
+    font-weight: 600;
+}
+/* Tighter tab labels */
+#hierarchy-tabs.nav-tabs > li > a {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+/* pm-pagination-links inside hierarchy table controls */
+.hierarchy-table-controls .pm-pagination-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .pm-info-grid { grid-template-columns: 1fr 1fr; }
+    .pm-signatories--ppmp-style .pm-sig-row { flex-direction: column; }
+    .pm-request-toolbar-actions { margin-left: 0; }
+    .pm-workflow-nav { flex-direction: column; }
+}
+@media (max-width: 480px) {
+    .pm-info-grid { grid-template-columns: 1fr; }
+}
