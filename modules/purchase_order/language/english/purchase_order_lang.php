@@ -1,0 +1,117 @@
+<?php
+
+defined('BASEPATH') or exit('No direct script access allowed');
+
+$lang['purchase_order_funds_verification_needed'] = 'Purchase Order %s for %s needs your Certified Funds Available review.';
+$lang['purchase_order_comment_notification'] = 'Purchase Order discussion for %s has %s new comment(s).';
+
+$lang['purchase_order_monitoring_menu'] = 'PO Monitoring';
+$lang['purchase_order_monitoring_title'] = 'PO Monitoring';
+$lang['purchase_order_monitoring_subtitle'] = 'Track Purchase Order, award, delivery, and disbursement progress from one monitoring dashboard.';
+$lang['purchase_order_monitoring_toolbar_view'] = 'View';
+$lang['purchase_order_monitoring_toolbar_sort'] = 'Sort';
+$lang['purchase_order_monitoring_toolbar_rows'] = 'Rows';
+$lang['purchase_order_monitoring_toolbar_search'] = 'Search';
+$lang['purchase_order_monitoring_toolbar_apply'] = 'Apply';
+$lang['purchase_order_monitoring_search_placeholder'] = 'Search by PO #, PR #, RFQ #, PPMP #, DV #, vendor, office, buyer, or delivery terms...';
+$lang['purchase_order_monitoring_no_records'] = 'No Purchase Order monitoring records found.';
+$lang['purchase_order_monitoring_inline_empty'] = '—';
+
+$lang['purchase_order_monitoring_view_all'] = 'All';
+$lang['purchase_order_monitoring_view_with_dv'] = 'With DV';
+$lang['purchase_order_monitoring_view_no_dv'] = 'No DV Yet';
+$lang['purchase_order_monitoring_view_delivery_completed'] = 'Delivery Completed';
+$lang['purchase_order_monitoring_view_payment_in_progress'] = 'Payment In Progress';
+$lang['purchase_order_monitoring_view_payment_paid'] = 'Payment Paid';
+
+$lang['purchase_order_monitoring_hint_all'] = 'Show all vendor-scoped Purchase Order monitoring rows.';
+$lang['purchase_order_monitoring_hint_with_dv'] = 'Show rows that already have a Disbursement Voucher record.';
+$lang['purchase_order_monitoring_hint_no_dv'] = 'Show rows that do not yet have a Disbursement Voucher record.';
+$lang['purchase_order_monitoring_hint_delivery_completed'] = 'Show rows with Inspection and Acceptance receipt dates already recorded.';
+$lang['purchase_order_monitoring_hint_payment_in_progress'] = 'Show rows whose payment status is currently marked as in progress.';
+$lang['purchase_order_monitoring_hint_payment_paid'] = 'Show rows whose payment status is currently marked as paid.';
+
+$lang['purchase_order_monitoring_sort_recorded_desc'] = 'Newest recorded first';
+$lang['purchase_order_monitoring_sort_recorded_asc'] = 'Oldest recorded first';
+$lang['purchase_order_monitoring_sort_po_asc'] = 'PO number A-Z';
+$lang['purchase_order_monitoring_sort_po_desc'] = 'PO number Z-A';
+$lang['purchase_order_monitoring_sort_abstract_asc'] = 'Abstract number A-Z';
+$lang['purchase_order_monitoring_sort_abstract_desc'] = 'Abstract number Z-A';
+$lang['purchase_order_monitoring_sort_pr_asc'] = 'PR number A-Z';
+$lang['purchase_order_monitoring_sort_pr_desc'] = 'PR number Z-A';
+$lang['purchase_order_monitoring_sort_rfq_asc'] = 'RFQ number A-Z';
+$lang['purchase_order_monitoring_sort_rfq_desc'] = 'RFQ number Z-A';
+$lang['purchase_order_monitoring_sort_ppmp_asc'] = 'PPMP number A-Z';
+$lang['purchase_order_monitoring_sort_ppmp_desc'] = 'PPMP number Z-A';
+$lang['purchase_order_monitoring_sort_dv_asc'] = 'DV number A-Z';
+$lang['purchase_order_monitoring_sort_dv_desc'] = 'DV number Z-A';
+$lang['purchase_order_monitoring_sort_contract_signing_asc'] = 'Contract signing oldest first';
+$lang['purchase_order_monitoring_sort_contract_signing_desc'] = 'Contract signing newest first';
+$lang['purchase_order_monitoring_sort_issued_po_asc'] = 'Issued PO oldest first';
+$lang['purchase_order_monitoring_sort_issued_po_desc'] = 'Issued PO newest first';
+$lang['purchase_order_monitoring_sort_dv_date_asc'] = 'DV date oldest first';
+$lang['purchase_order_monitoring_sort_dv_date_desc'] = 'DV date newest first';
+$lang['purchase_order_monitoring_sort_conforme_asc'] = 'Conforme oldest first';
+$lang['purchase_order_monitoring_sort_conforme_desc'] = 'Conforme newest first';
+$lang['purchase_order_monitoring_sort_delivery_completion_asc'] = 'Delivery completion oldest first';
+$lang['purchase_order_monitoring_sort_delivery_completion_desc'] = 'Delivery completion newest first';
+$lang['purchase_order_monitoring_sort_award_notice_asc'] = 'Notice of award oldest first';
+$lang['purchase_order_monitoring_sort_award_notice_desc'] = 'Notice of award newest first';
+$lang['purchase_order_monitoring_sort_delivery_terms_asc'] = 'Delivery terms A-Z';
+$lang['purchase_order_monitoring_sort_delivery_terms_desc'] = 'Delivery terms Z-A';
+$lang['purchase_order_monitoring_sort_vendor_asc'] = 'Vendor A-Z';
+$lang['purchase_order_monitoring_sort_vendor_desc'] = 'Vendor Z-A';
+$lang['purchase_order_monitoring_sort_office_asc'] = 'Office A-Z';
+$lang['purchase_order_monitoring_sort_office_desc'] = 'Office Z-A';
+$lang['purchase_order_monitoring_sort_fund_asc'] = 'Fund source A-Z';
+$lang['purchase_order_monitoring_sort_fund_desc'] = 'Fund source Z-A';
+$lang['purchase_order_monitoring_sort_buyer_asc'] = 'Buyer A-Z';
+$lang['purchase_order_monitoring_sort_buyer_desc'] = 'Buyer Z-A';
+$lang['purchase_order_monitoring_sort_payment_status_asc'] = 'Payment status A-Z';
+$lang['purchase_order_monitoring_sort_payment_status_desc'] = 'Payment status Z-A';
+$lang['purchase_order_monitoring_sort_amount_desc'] = 'Total amount high-low';
+$lang['purchase_order_monitoring_sort_amount_asc'] = 'Total amount low-high';
+
+$lang['purchase_order_monitoring_col_po_number'] = 'Purchase Order #';
+$lang['purchase_order_monitoring_col_abstract_number'] = 'Abstract of Quotation #';
+$lang['purchase_order_monitoring_col_rfq_number'] = 'RFQ #';
+$lang['purchase_order_monitoring_col_pr_number'] = 'PR #';
+$lang['purchase_order_monitoring_col_ppmp_number'] = 'PPMP #';
+$lang['purchase_order_monitoring_col_recorded_received'] = 'Date Recorded / Received';
+$lang['purchase_order_monitoring_col_contract_signing_po'] = 'Contract Signing PO';
+$lang['purchase_order_monitoring_col_issued_po'] = 'Issues PO';
+$lang['purchase_order_monitoring_col_dv_date'] = 'DV Date';
+$lang['purchase_order_monitoring_col_conforme_date'] = 'Conforme Date';
+$lang['purchase_order_monitoring_col_delivery_completion'] = 'Delivery Completion / Inspection and Acceptance';
+$lang['purchase_order_monitoring_col_notice_of_award'] = 'Notice of Award';
+$lang['purchase_order_monitoring_col_delivery_terms'] = 'Delivery Terms';
+$lang['purchase_order_monitoring_col_office'] = 'Office';
+$lang['purchase_order_monitoring_col_payee'] = 'Payee';
+$lang['purchase_order_monitoring_col_item_awarded'] = 'Item Awarded';
+$lang['purchase_order_monitoring_col_total_quoted_amount'] = 'Total Quoted Amount';
+$lang['purchase_order_monitoring_col_fund_source'] = 'Fund Source';
+$lang['purchase_order_monitoring_col_buyer_name'] = 'Buyer Name';
+$lang['purchase_order_monitoring_col_dv_number'] = 'DV #';
+$lang['purchase_order_monitoring_col_payment_status'] = 'Payment Status';
+$lang['purchase_order_monitoring_col_remarks'] = 'Remarks';
+
+$lang['purchase_order_monitoring_action_view_items'] = 'View Items';
+$lang['purchase_order_monitoring_action_view_remarks'] = 'View Remarks';
+$lang['purchase_order_monitoring_modal_items_title'] = 'Items Awarded';
+$lang['purchase_order_monitoring_modal_remarks_title'] = 'Remarks';
+$lang['purchase_order_monitoring_modal_close'] = 'Close';
+$lang['purchase_order_monitoring_item_name'] = 'Item';
+$lang['purchase_order_monitoring_item_description'] = 'Description';
+$lang['purchase_order_monitoring_item_uom'] = 'Unit of Measurement';
+$lang['purchase_order_monitoring_item_quantity'] = 'Quantity';
+$lang['purchase_order_monitoring_item_unit_price'] = 'Unit Price';
+$lang['purchase_order_monitoring_item_total_amount'] = 'Total Amount';
+$lang['purchase_order_monitoring_no_items'] = 'No awarded items found for this Purchase Order.';
+$lang['purchase_order_monitoring_no_remarks'] = 'No remarks recorded for this Purchase Order yet.';
+$lang['purchase_order_monitoring_pagination_meta'] = 'Showing page %s of %s | Total records: %s';
+
+$lang['purchase_order_monitoring_remarks_po'] = 'PO Remarks';
+$lang['purchase_order_monitoring_remarks_accounting'] = 'Accounting Remarks';
+$lang['purchase_order_monitoring_remarks_dv'] = 'DV Remarks';
+$lang['purchase_order_monitoring_remarks_iar'] = 'IAR Remarks';
+$lang['purchase_order_monitoring_remarks_award'] = 'Award Remarks';
